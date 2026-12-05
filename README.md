@@ -8,11 +8,24 @@ This example shows how to use Supabase database in EdgeOne Pages Functions.
 
 More Templates: [EdgeOne Pages](https://edgeone.ai/pages/templates)
 
+### Deploy to Cloudflare Workers
+
+The repository root includes a Wrangler configuration for Cloudflare. From the
+repository root, run:
+
+```bash
+npx wrangler deploy
+```
+
+Wrangler installs the dependencies in `db/`, builds the Next.js static export,
+then deploys `db/out/` and the `/users` Worker endpoint. Set `SUPABASE_URL` and
+`SUPABASE_KEY` as Worker secrets in the Cloudflare dashboard before deployment.
+
 ## Getting Started
 
 ### Environment variables
 
-`SUPABASE_URL` and `SUPABASE_KEY` must be added to the **EdgeOne Pages project settings → Environment Variables** for both the **Production** and **Preview** environments. Changes to environment variables require a **redeploy** before they take effect.
+`SUPABASE_URL` and `SUPABASE_KEY` must be added to the hosting project's environment settings for both the **Production** and **Preview** environments. For Cloudflare Workers, configure them as Worker secrets. Changes to environment variables require a **redeploy** before they take effect.
 
 For local development, copy the `.env.example` file, rename it to `.env`, and then fill in your Supabase details.
 

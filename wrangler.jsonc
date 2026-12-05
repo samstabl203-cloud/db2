@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "db2",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-04",
+  "build": {
+    "command": "npm ci && npm run build"
+  },
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/users"]
+  }
+}
