@@ -1,4 +1,6 @@
-# EdgeOne Pages Functions: Supabase database
+# db2
+
+## EdgeOne Pages Functions: Supabase database
 
 This example shows how to use Supabase database in EdgeOne Pages Functions.
 
@@ -10,16 +12,17 @@ More Templates: [EdgeOne Pages](https://edgeone.ai/pages/templates)
 
 ### Deploy to Cloudflare Workers
 
-The repository root includes a Wrangler configuration for Cloudflare. From the
-repository root, run:
+The repository includes a Wrangler configuration for Cloudflare. From the
+project root, run:
 
 ```bash
 npx wrangler deploy
 ```
 
-Wrangler installs the dependencies in `db/`, builds the Next.js static export,
-then deploys `db/out/` and the `/users` Worker endpoint. Set `SUPABASE_URL` and
-`SUPABASE_KEY` as Worker secrets in the Cloudflare dashboard before deployment.
+Wrangler installs the project dependencies, builds the Next.js static export,
+then deploys the generated `out/` directory and the `/users` Worker endpoint.
+Set `SUPABASE_URL` and `SUPABASE_KEY` as Worker secrets in the Cloudflare
+dashboard before deployment.
 
 ## Getting Started
 
